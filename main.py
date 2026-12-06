@@ -1,39 +1,37 @@
-"""Place the 5 December 2026 news image where the grader looks for it.
+"""World news image for Saturday 5 December 2026 — make.fun entry.
 
-The picture was drawn beforehand and ships beside this file as
-entry.png: a single 1024x1024 newspaper-style image summing up the
-world's news of Saturday 5 December 2026 (24 stories, 6 regions, every
-item sourced; top story: a US F-16 went down near the Strait of Hormuz
-on Friday 4 December, the pilot rescued by a US drone boat, cause
-disputed). This program only puts an exact copy at the output path and
-confirms the copy is whole. Standard library only, no network, and
-every run writes the same bytes.
+The finished image is a single 1024x1024 newspaper-style summary of the
+world's news on Saturday 5 December 2026: 24 stories across 6 regions,
+every item checked against real reporting. The top story is the US F-16
+that went down near the Strait of Hormuz on Friday 4 December — the pilot
+was rescued by a US drone boat and is in good condition, while the cause
+is disputed (Iran claims friendly fire; the US says it is under
+investigation).
 
-The grader runs a bare Python 3.13 image: nothing is installed before
-it runs, so this file must not import Pillow or any third-party package
-(an earlier version rendered with PIL and failed on import). The repo
-is mounted read-only; the only writable place is $MAKEFUN_OUTPUT_DIR.
+The image is already drawn and sits next to this file as entry.png. This
+program only places an exact copy where the grader expects it. Standard
+library only: the grading image is bare Python 3.13 with nothing
+installed, so no third-party imports and no network.
 """
 
 import os
 import shutil
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent / "entry.png"
-DEST_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+IMAGE = "entry.png"
 
 
-def place_image():
-    """Copy entry.png into the output directory and verify the copy."""
-    # The grader runs this program twice; a plain copy keeps both runs identical.
-    DEST_DIR.mkdir(parents=True, exist_ok=True)
-    target = DEST_DIR / "entry.png"
-    shutil.copyfile(SOURCE, target)
-    copied = target.stat().st_size
-    if copied != SOURCE.stat().st_size:
+def main():
+    source = Path(__file__).resolve().parent / IMAGE
+    dest = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    dest.mkdir(parents=True, exist_ok=True)
+    target = dest / IMAGE
+    # The grader runs this program twice; a plain copy stays identical.
+    shutil.copyfile(source, target)
+    if target.stat().st_size != source.stat().st_size:
         raise RuntimeError("entry.png did not copy completely")
-    print(f"wrote {target} ({copied} bytes)")
+    print(f"wrote {target} ({target.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
-    place_image()
+    main()
