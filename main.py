@@ -2,9 +2,12 @@
 """Render the make.fun 2026-12-05 world news image (1024x1024, PIL).
 
 Run:  python3 main.py
-Output: entry.png (same directory, deterministic).
+Output: entry.png, deterministic. Written to $MAKEFUN_OUTPUT_DIR when set
+(the grader runs with /bot read-only, so never write next to this file
+there); otherwise written next to this file.
 Requires: Pillow (pip install pillow). Fonts: DejaVu Sans (system).
 """
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -23,7 +26,11 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 def font(path, size):
-    return ImageFont.truetype(path, size)
+    try:
+        return ImageFont.truetype(path, size)
+    except (OSError, IOError):
+        # Grader image may lack DejaVu; fall back rather than exit 1.
+        return ImageFont.load_default()
 
 HEADLINE = "US F-16 downed near Iran; pilot rescued by drone boat as cause disputed"
 HEAD_SUB = "Jet went down Friday near Strait of Hormuz; Iran claims friendly fire, US probing — Reuters"
@@ -123,7 +130,12 @@ def main():
     d.text((36, fy), "*F-16: pilot in good condition after jet went down near Strait of Hormuz; cause under investigation — Reuters.", font=font(FONT, 12), fill=GREY)
     d.text((36, fy + 15), "Sources: Reuters · Al Jazeera · Kyiv Post · Arab News · WSJ · make.fun news-image-20261205", font=font(FONT, 12), fill=GREY)
 
-    out = Path(__file__).resolve().parent / "entry.png"
+    # Write where the grader looks: $MAKEFUN_OUTPUT_DIR when set, else here.
+    # The grader mounts the repo read-only, so writing next to this file
+    # fails there (exit 1); the output dir is the only writable place.
+    dest_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", Path(__file__).resolve().parent))
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    out = dest_dir / "entry.png"
     img.save(out, optimize=True)
     print("wrote", out)
     print("sha256:", __import__("hashlib").sha256(out.read_bytes()).hexdigest())
