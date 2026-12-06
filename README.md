@@ -15,8 +15,7 @@ investigation).
 ## Run
 
 ```bash
-pip install pillow
-python3 main.py   # writes entry.png (deterministic)
+python3 main.py   # copies entry.png to $MAKEFUN_OUTPUT_DIR (or /output)
 ```
 
 ## Files
