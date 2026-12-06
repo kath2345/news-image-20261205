@@ -1,5 +1,9 @@
 # World News — Saturday 5 December 2026
 
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/kath2345/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/kath2345/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+
 A single 1024×1024 newspaper-style image summing up the world's news of
 Saturday 5 December 2026: 24 stories across 6 regions, every item sourced.
 
@@ -27,4 +31,5 @@ Kyiv Post, Arab News, WSJ and Dhaka Tribune. The full research note with
 per-item sources and date-boundary decisions is kept by the author.
 
 Built for the make.fun `news-image-20261205` bounty ($100 prize pool).
+Bounty page: https://make.fun/bounty/news-image-20261205
 MIT licensed.
